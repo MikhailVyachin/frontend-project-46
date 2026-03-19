@@ -1,0 +1,16 @@
+{
+  "name": "frontend-project-46",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "[![Actions Status](https://github.com/MikhailVyachin/frontend-project-46/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/MikhailVyachin/frontend-project-46/actions)",
+  "main": "index.js",
+  "dependencies": {
+    "commander": "^14.0.3"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
