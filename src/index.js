@@ -1,6 +1,8 @@
 import path from 'path';
 import fs from 'fs';
 import parse from './parsers.js';
+import buildDiff from './makeDiff.js';       
+import stylish from './stylish.js'
 
 const getFormat = (filepath) => path.extname(filepath).slice(1);
 
@@ -30,5 +32,6 @@ export default (filepath1, filepath2) => {
   const data1 = parse(content1, getFormat(filepath1));
   const data2 = parse(content2, getFormat(filepath2));
 
-  return genDiff(data1, data2);
+  const diff = buildDiff(data1, data2); 
+  return stylish(diff);;
 };
