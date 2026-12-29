@@ -32,14 +32,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>8/8</span>
+                <span class='fraction'>9/9</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>2/2</span>
+                <span class='fraction'>3/3</span>
             </div>
         
             
@@ -103,65 +103,65 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span></td><td class="text"><pre class="prettyprint lang-js">import path from "path";
-import fs from "fs";
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span></td><td class="text"><pre class="prettyprint lang-js">import path from 'path';
+import fs from 'fs';
+import parse from './parsers.js';
 &nbsp;
-import parser from "./parser.js";
+const getFormat = (filepath) =&gt; path.extname(filepath).slice(1);
+&nbsp;
+const genDiff = (obj1, obj2) =&gt; {
+  const keys = [...new Set([...Object.keys(obj1), ...Object.keys(obj2)])].sort();
+&nbsp;
+  const diff = keys.map((key) =&gt; {
+    if (!Object.hasOwn(obj2, key)) {
+      return `  - ${key}: ${obj1[key]}`;
+    }
+    if (!Object.hasOwn(obj1, key)) {
+      return `  + ${key}: ${obj2[key]}`;
+    }
+    if (obj1[key] !== obj2[key]) {
+      return `  - ${key}: ${obj1[key]}\n  + ${key}: ${obj2[key]}`;
+    }
+    return `    ${key}: ${obj1[key]}`;
+  });
+&nbsp;
+  return `{\n${diff.join('\n')}\n}`;
+};
 &nbsp;
 export default (filepath1, filepath2) =&gt; {
-    const firstFile = fs.readFileSync(path.resolve(filepath1), 'utf-8');
-    const secondFile = fs.readFileSync(path.resolve(filepath2), 'utf-8');
- const parsedData1 = parser(firstFile);
- const parsedData2 = parser(secondFile)
- console.log('parsedData1', parsedData1)
+  const content1 = fs.readFileSync(filepath1, 'utf-8');
+  const content2 = fs.readFileSync(filepath2, 'utf-8');
 &nbsp;
- const genDiff = (obj1, obj2) =&gt; {
-    const keys = [...new Set([...Object.keys(obj1), ...Object.keys(obj2)])].sort();
-  
-    const diff = keys.map((key) =&gt; {
-      if (!Object.hasOwn(obj2, key)) {
-        return `  - ${key}: ${obj1[key]}`;
-      }
-      if (!Object.hasOwn(obj1, key)) {
-        return `  + ${key}: ${obj2[key]}`;
-      }
-      if (obj1[key] !== obj2[key]) {
-        return `  - ${key}: ${obj1[key]}\n  + ${key}: ${obj2[key]}`;
-      }
-      return `    ${key}: ${obj1[key]}`;
-    });
-  
-    return `{\n${diff.join('\n')}\n}`;
-  };
- 
- return genDiff(parsedData1, parsedData2);
+  const data1 = parse(content1, getFormat(filepath1));
+  const data2 = parse(content2, getFormat(filepath2));
 &nbsp;
+  return genDiff(data1, data2);
 };</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -169,7 +169,7 @@ export default (filepath1, filepath2) =&gt; {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-27T23:00:41.369Z
+                at 2026-12-29T20:32:14.048Z
             </div>
         <script src="prettify.js"></script>
         <script>
