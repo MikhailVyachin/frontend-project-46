@@ -7,3 +7,7 @@
 .svg)] ( https://asciinema.org/a/nfjir9OoHurB1PV0
 )
 [![Gendiff-nested] ( https://asciinema.org/a/Fz2UjmK2PEYEZGI0.svg)] (https://asciinema.org/a/Fz2UjmK2PEYEZGI0)
+
+[![Gendiff-plain] (https://asciinema.org/a/mU5pt7Z3X2XODuvD.svg) (https://asciinema.org/a/mU5pt7Z3X2XODuvD)]
+
+[![Json] ( https://asciinema.org/a/cvAruyer2ZWjkUvX.svg) ( https://asciinema.org/a/cvAruyer2ZWjkUvX)]

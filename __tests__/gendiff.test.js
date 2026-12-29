@@ -17,3 +17,12 @@ test('gendiff yaml', () => {
     gendiff(getFixturesPath('file1.yml'), getFixturesPath('file2.yml'))
   ).toBe(result);
 })
+
+test('gendiff json format', () => {
+  const result = gendiff(
+    getFixturesPath('file1.json'),
+    getFixturesPath('file2.json'),
+    'json'
+  );
+  expect(() => JSON.parse(result)).not.toThrow();
+});
