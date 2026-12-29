@@ -2,7 +2,7 @@ import path from 'path';
 import fs from 'fs';
 import parse from './parsers.js';
 import buildDiff from './makeDiff.js';       
-import stylish from './stylish.js'
+import format from './formatters/index.js';
 
 const getFormat = (filepath) => path.extname(filepath).slice(1);
 
@@ -25,7 +25,7 @@ const genDiff = (obj1, obj2) => {
   return `{\n${diff.join('\n')}\n}`;
 };
 
-export default (filepath1, filepath2) => {
+export default (filepath1, filepath2, formatName = 'stylish') => {
   const content1 = fs.readFileSync(filepath1, 'utf-8');
   const content2 = fs.readFileSync(filepath2, 'utf-8');
 
@@ -33,5 +33,5 @@ export default (filepath1, filepath2) => {
   const data2 = parse(content2, getFormat(filepath2));
 
   const diff = buildDiff(data1, data2); 
-  return stylish(diff);;
+  return format(diff, formatName);
 };
