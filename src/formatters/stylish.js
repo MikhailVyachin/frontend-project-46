@@ -11,7 +11,7 @@ const isObject = (value) =>
           ([key, val]) => `${indent}${key}: ${stringify(val, depth + 1)}`
         );
       
-        return `{\n${lines.join('\n')}\n${' '.repeat(depth * 4)}}`;
+        return `{\n${lines.join('\n')}\n${' '.repeat(depth * 4)}}`
       };
 
     const format = (diff, depth = 1) => {
