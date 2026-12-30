@@ -6,8 +6,8 @@ const stringify = (value, depth) => {
     return String(value);
   }
 
-  const indent = ' '.repeat(depth * 4 + 2);
-  const closingIndent = ' '.repeat(depth * 4 - 2);
+  const indent = ' '.repeat(depth * 4 + 4);
+  const closingIndent = ' '.repeat(depth * 4);
   const lines = Object.entries(value).map(
     ([key, val]) => `${indent}${key}: ${stringify(val, depth + 1)}`
   );
