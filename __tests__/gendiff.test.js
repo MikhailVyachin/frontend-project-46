@@ -25,4 +25,15 @@ test('gendiff json format', () => {
     'json'
   );
   expect(() => JSON.parse(result)).not.toThrow();
+})
+
+test('gendiff plain', () => {
+  const result = gendiff(
+    getFixturesPath('file1.json'),
+    getFixturesPath('file2.json'),
+    'plain'
+  );
+  expect(result).toContain("Property 'common.follow' was added with value: false");
+  expect(result).toContain("Property 'common.setting2' was removed");
+  expect(result).toContain("Property 'group2' was removed");
 });
