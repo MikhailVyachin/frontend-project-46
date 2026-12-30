@@ -2,8 +2,11 @@
   "name": "@hexlet/code",
   "type": "module",
   "version": "1.0.0",
-  "description": "[![Actions Status](https://github.com/MikhailVyachin/frontend-project-46/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/MikhailVyachin/frontend-project-46/actions)",
-  "main": "index.js",
+  "description": "Compares on files and   difference",
+  "main": "src/index.js",
+  "bin": {
+    "gendiff": "bin/gendiff.js"
+  },
   "dependencies": {
     "commander": "^14.0.3",
     "js-yaml": "^5.6.2"
